@@ -1,0 +1,73 @@
+name: Build Android APK & Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Compile Native Capacitor Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Web & Capacitor Dependencies
+        run: npm ci
+
+      - name: Build Production WebGL Bundle & Sync Android
+        run: npm run android:sync
+
+      - name: Grant Execute Permission to Gradle Wrapper
+        working-directory: ./android
+        run: chmod +x gradlew
+
+      - name: Build Android APK (Debug Installable Package)
+        working-directory: ./android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare Named APK Artifact
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Ashes-of-Chronos-v1.0.0-Android.apk
+
+      - name: Upload Android APK to Workflow Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ashes-of-Chronos-Android-APK
+          path: Ashes-of-Chronos-v1.0.0-Android.apk
+          if-no-files-found: error
+
+      - name: Publish Latest Android APK to GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: 'Ashes of Chronos v1.0.0 — Android APK & WebGL Release'
+          body: |
+            ## ⚔️ Ashes of Chronos: The Last Mnemonist (`v1.0.0`)
+            ### 📲 Direct Android Installation
+            1. Download **`Ashes-of-Chronos-v1.0.0-Android.apk`** below on your Android phone.
+            2. Tap the downloaded `.apk` file and allow installation from your browser/files if prompted.
+            3. Launch **Ashes of Chronos** in full hardware-accelerated landscape mode with multi-touch virtual joystick & haptic feedback!
+          files: Ashes-of-Chronos-v1.0.0-Android.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

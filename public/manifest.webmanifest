@@ -1,0 +1,26 @@
+{
+  "name": "Ashes of Chronos: The Last Mnemonist",
+  "short_name": "Ashes of Chronos",
+  "description": "Dark cyberpunk action-RPG with time-dilation katana combat, branching memory storyline, and WebGL post-processing graphics.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#05060d",
+  "theme_color": "#00f0ff",
+  "categories": ["games", "action", "role-playing"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

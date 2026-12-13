@@ -1,0 +1,25 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# CapacitorSynced Web Assets & Gradle Build Caches
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Editor & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ashes of Chronos</string>
+    <string name="title_activity_main">Ashes of Chronos</string>
+    <string name="package_name">com.anurag.ashesofchronos</string>
+    <string name="custom_url_scheme">com.anurag.ashesofchronos</string>
+</resources>
